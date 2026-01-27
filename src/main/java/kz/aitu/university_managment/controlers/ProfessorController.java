@@ -1,6 +1,5 @@
 package kz.aitu.university_managment.controlers;
 
-import kz.aitu.university_managment.entities.course.electiveCourses;
 import kz.aitu.university_managment.entities.professor.professor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.json.JsonParseException;

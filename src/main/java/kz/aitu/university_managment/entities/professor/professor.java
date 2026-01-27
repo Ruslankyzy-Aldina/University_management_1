@@ -2,7 +2,10 @@ package kz.aitu.university_managment.entities.professor;
 
 import java.util.Objects;
 
+@Entity
 public class professor {
+
+
     private String fullname;
     private int experience;
     //data pool array
