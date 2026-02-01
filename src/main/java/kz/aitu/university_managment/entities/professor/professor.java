@@ -1,19 +1,26 @@
 package kz.aitu.university_managment.entities.professor;
 
+import jakarta.persistence.*;
+
 import java.util.Objects;
 
 @Entity
+@Table(name = "Professor")
 public class professor {
 
-
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private int id;
     private String fullname;
     private int experience;
     //data pool array
+    @ManyToOne
     private professor[] professors = new professor[10];
     private int count = 0;
 
 
-    public professor(String fullname, int experience) {
+    public professor(int id, String fullname, int experience) {
+        this.id = id;
         this.fullname = fullname;
         this.experience = experience;
     }
@@ -66,6 +73,14 @@ public class professor {
         }
     }
 
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
     public String getFullname() {
         return fullname;
     }
@@ -83,11 +98,11 @@ public class professor {
     }
 
     public String teacher() {
-        return this.fullname + " " + this.experience + " years";
+        return this.id + " id: " + this.fullname + " " + this.experience + " years" ;
     }
     @Override
     public String toString() {
-        return fullname + " " + experience + " years";
+        return id + "id: " + fullname + " " + experience + " years";
     }
     @Override
     public boolean equals(Object o) {
@@ -99,7 +114,7 @@ public class professor {
 
     @Override
     public int hashCode() {
-        return Objects.hash(fullname, experience);
+        return Objects.hash(id,fullname, experience);
     }
 
 }

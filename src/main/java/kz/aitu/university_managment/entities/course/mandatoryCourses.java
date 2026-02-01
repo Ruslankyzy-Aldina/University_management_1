@@ -5,8 +5,8 @@ public class mandatoryCourses extends courses {
         super();
     }
 
-    public mandatoryCourses(String subject, int credits, int time) {
-        super(subject,credits, time);
+    public mandatoryCourses(String subject,int Id,  int credits, int time) {
+        super(subject,Id, credits, time);
     }
 
     @Override

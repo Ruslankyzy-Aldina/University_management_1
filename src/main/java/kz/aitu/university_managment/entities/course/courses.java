@@ -1,17 +1,28 @@
 package kz.aitu.university_managment.entities.course;
 
+import jakarta.persistence.*;
+
+import java.util.Arrays;
 import java.util.Objects;
 
+@Entity
+@Table(name = "Courses")
 public abstract class courses {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private String subject;
+    private int Id;
     private int credits;
     private int time;
     //data pool array
+    @ManyToOne
     private courses[] courseList = new courses[10];
     private int count = 0;
     //constructor
-    public courses(String subject, int credits, int time ){
+    public courses(String subject, int Id, int credits, int time ){
         this.subject = subject;
+        this.Id = Id;
         this.credits = credits;
         this.time = time;
     }
@@ -81,9 +92,29 @@ public abstract class courses {
         this.time = time;
     }
 
+    public int getId() {
+        return Id;
+    }
+
+    public void setId(int id) {
+        Id = id;
+    }
+
     //methods
     public String program(){
-        return this.subject + " "+ this.credits+ " credits " + this.time +" hours";
+        return this.Id + this.subject + " "+ this.credits+ " credits " + this.time +" hours";
+    }
+
+    @Override
+    public String toString() {
+        return "courses{" +
+                "subject='" + subject + '\'' +
+                ", Id=" + Id +
+                ", credits=" + credits +
+                ", time=" + time +
+                ", courseList=" + Arrays.toString(courseList) +
+                ", count=" + count +
+                '}';
     }
 
     public abstract String getCourseType();
@@ -99,7 +130,7 @@ public abstract class courses {
 
     @Override
     public int hashCode() {
-        return Objects.hash(subject, credits, time);
+        return Objects.hash(subject, Id, credits, time);
     }
 
 }

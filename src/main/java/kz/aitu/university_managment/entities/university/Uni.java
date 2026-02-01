@@ -1,17 +1,26 @@
 package kz.aitu.university_managment.entities.university;
 
+import jakarta.persistence.*;
+
 import java.util.Objects;
 
+@Entity
+@Table(name = "University")
 public class Uni {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private long Id;
     private String name;
     private int years;
     private String city;
 
     //data pool array
+    @ManyToOne
     private Uni[] universities = new Uni[10];
     private int count = 0;
 
-    public Uni(String name,String city, int years){
+    public Uni(long Id, String name,String city, int years){
+        this.Id=Id;
         this.name=name;
         this.years = years;
         this.city = city;
@@ -83,8 +92,17 @@ public class Uni {
     public void setCity(String City){
         this.city = City;
     }
+
+    public long getId() {
+        return Id;
+    }
+
+    public void setId(long id) {
+        Id = id;
+    }
+
     public String print(){
-        return this.name + " "+ this.years + " years " + this.city ;
+        return this.Id + this.name + " "+ this.years + " years " + this.city ;
     }
     @Override
     public boolean equals(Object o) {
