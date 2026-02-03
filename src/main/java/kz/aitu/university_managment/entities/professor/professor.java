@@ -14,9 +14,7 @@ public class professor {
     private String fullname;
     private int experience;
     //data pool array
-    @ManyToOne
-    private professor[] professors = new professor[10];
-    private int count = 0;
+
 
 
     public professor(int id, String fullname, int experience) {
@@ -28,50 +26,12 @@ public class professor {
     public professor() {
     }
 
-    //adding info into array
-    public void addProfessor(professor p) {
-        if (count < professors.length) {
-            professors[count] = p;
-            count++;
-        }
-    }
 
-    //filtering
-    public void filterByExperience(int minYears) {
-        for (int i = 0; i < count; i++) {
-            if (professors[i].getExperience() >= minYears) {
-                System.out.println(professors[i].teacher());
-            }
-        }
-    }
 
-    //searching
-    public void searchByFullname(String keyword) {
-        for (int i = 0; i < count; i++) {
-            if (professors[i].getFullname().toLowerCase().contains(keyword.toLowerCase())) {
-                System.out.println(professors[i].fullname);
-            }
-        }
-    }
 
-    //bubble sort
-    public void sortByExperience() {
-        for (int i = 0; i < count - 1; i++) {
-            for (int j = 0; j < count - 1; j++) {
-                if (professors[i].experience > professors[j + 1].experience) {
-                    professor temp = professors[j];
-                    professors[j] = professors[j + 1];
-                    professors[j + 1] = temp;
-                }
-            }
-        }
-    }
 
-    public void showAll() {
-        for (int i = 0; i < count; i++) {
-            System.out.println(professors[i]);
-        }
-    }
+
+
 
     public int getId() {
         return id;
@@ -100,6 +60,7 @@ public class professor {
     public String teacher() {
         return this.id + " id: " + this.fullname + " " + this.experience + " years" ;
     }
+
     @Override
     public String toString() {
         return id + "id: " + fullname + " " + experience + " years";

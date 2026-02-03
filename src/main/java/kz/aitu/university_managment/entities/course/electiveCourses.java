@@ -10,8 +10,4 @@ public class electiveCourses extends courses{
     }
 
 
-    @Override
-    public String getCourseType() {
-        return "Elective";
-    }
 }

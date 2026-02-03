@@ -9,9 +9,6 @@ public class mandatoryCourses extends courses {
         super(subject,Id, credits, time);
     }
 
-    @Override
-    public String getCourseType() {
-        return "Mandatory";
-    }
+
 
 }
