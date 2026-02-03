@@ -33,7 +33,12 @@ public class professorService {
        Optional<professor> prof=pJpa.findById(id);
         return pJpa.save(prof.get());
     }
+    public void deleteProfessor(Long id) {
+        if (!pJpa.existsById(id)) {
+            throw new RuntimeException("Professor not found with id: " + id);
+        }
+        pJpa.deleteById(id);
+    }
 
-   //delete
 
 }

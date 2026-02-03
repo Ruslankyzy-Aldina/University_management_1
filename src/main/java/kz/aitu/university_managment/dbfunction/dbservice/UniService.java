@@ -33,6 +33,11 @@ public class UniService {
         Optional<Uni> University= UJpa.findById(id);
         return UJpa.save(University.get());
     }
-
+    public void deleteUniversity(Long id) {
+        if (!UJpa.existsById(id)) {
+            throw new RuntimeException("University not found with id: " + id);
+        }
+        UJpa.deleteById(id);
+    }
     //delete
 }

@@ -7,14 +7,13 @@ import kz.aitu.university_managment.entities.course.electiveCourses;
 import kz.aitu.university_managment.entities.course.mandatoryCourses;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.json.JsonParseException;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 import tools.jackson.databind.ObjectMapper;
+import kz.aitu.university_managment.dbfunction.dbservice.coursesService;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 @RestController
 public class CoursesController {
@@ -55,6 +54,18 @@ public class CoursesController {
         crss=  cJpa.findAll();
         try{
             jsonMes=oMapper.writeValueAsString(crss);
+        } catch (JsonParseException m){
+            m.getMessage();
+        }
+        return jsonMes +"/n ALL ";
+    }
+    @GetMapping("/find_courses_by_id/{id}")
+    public String findById(@PathVariable Long id){
+        String jsonMes=null;
+
+        Optional<courses> crs=  cJpa.findById(id);
+        try{
+            jsonMes=oMapper.writeValueAsString(crs.get());
         } catch (JsonParseException m){
             m.getMessage();
         }
