@@ -5,7 +5,7 @@ import jakarta.persistence.*;
 import java.util.Objects;
 
 @Entity
-@Table(name = "Professor")
+@Table(name = "professor")
 public class professor {
 
     @Id

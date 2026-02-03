@@ -5,7 +5,7 @@ public class electiveCourses extends courses{
         super();
     }
 
-    public  electiveCourses(String subject, int Id, int credits, int time) {
+    public  electiveCourses(String subject, Long Id, int credits, int time) {
         super( subject, Id, credits,time);
     }
 

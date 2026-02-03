@@ -10,6 +10,7 @@ import java.util.Optional;
 @Service
 public class professorService {
    // @Autowired
+    @Autowired
     private  professorJpa pJpa;
 
 
@@ -33,6 +34,6 @@ public class professorService {
         return pJpa.save(prof.get());
     }
 
-
+   //delete
 
 }

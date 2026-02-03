@@ -27,7 +27,7 @@ public class UniController {
         }
         return jsonMes;
     }
-    @PostMapping("/NewUniversity")
+    @PostMapping("/new-university")
     public String getUniversity(@RequestBody Uni u){
         String jsonMes=null;
 

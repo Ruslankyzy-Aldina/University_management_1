@@ -31,4 +31,6 @@ public class UniService {
         Optional<Uni> University= UJpa.findById(id);
         return UJpa.save(University.get());
     }
+
+    //delete
 }

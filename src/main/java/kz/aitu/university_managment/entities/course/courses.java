@@ -6,13 +6,14 @@ import java.util.Arrays;
 import java.util.Objects;
 
 @Entity
-@Table(name = "Courses")
+@Table(name = "courses")
 public abstract class courses {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long Id;
+
     private String subject;
-    private int Id;
     private int credits;
     private int time;
     //data pool array
@@ -20,7 +21,7 @@ public abstract class courses {
     private courses[] courseList = new courses[10];
     private int count = 0;
     //constructor
-    public courses(String subject, int Id, int credits, int time ){
+    public courses(String subject, Long Id, int credits, int time ){
         this.subject = subject;
         this.Id = Id;
         this.credits = credits;
@@ -92,11 +93,11 @@ public abstract class courses {
         this.time = time;
     }
 
-    public int getId() {
+    public Long getId() {
         return Id;
     }
 
-    public void setId(int id) {
+    public void setId(Long id) {
         Id = id;
     }
 
