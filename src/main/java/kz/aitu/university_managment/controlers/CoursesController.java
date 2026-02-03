@@ -4,7 +4,6 @@ import kz.aitu.university_managment.dbfunction.coursesJpa;
 import kz.aitu.university_managment.dto.CourseCreateDto;
 import kz.aitu.university_managment.entities.course.courses;
 import kz.aitu.university_managment.entities.course.electiveCourses;
-import kz.aitu.university_managment.entities.course.mandatoryCourses;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.json.JsonParseException;
 import org.springframework.web.bind.annotation.*;
@@ -22,7 +21,7 @@ public class CoursesController {
     @Autowired
     coursesJpa cJpa;
     @GetMapping("/course")
-    public String getElectiveCourse(){
+    public String getCourse(){
         String jsonMes=null;
         electiveCourses eC =new electiveCourses("web design", 1L, 5, 30);
 
@@ -34,7 +33,7 @@ public class CoursesController {
         return jsonMes;
     }
     @PostMapping("/course")
-    public String getMandatoryCourse(@RequestBody CourseCreateDto course){
+    public String getAllCourse(@RequestBody CourseCreateDto course){
         String jsonMes=null;
 
         try{
@@ -57,7 +56,7 @@ public class CoursesController {
         } catch (JsonParseException m){
             m.getMessage();
         }
-        return jsonMes +"/n ALL ";
+        return jsonMes +"/n ALL COURSES";
     }
     @GetMapping("/find_courses_by_id/{id}")
     public String findById(@PathVariable Long id){
@@ -71,5 +70,6 @@ public class CoursesController {
         }
         return jsonMes;
     }
+
 
 }
