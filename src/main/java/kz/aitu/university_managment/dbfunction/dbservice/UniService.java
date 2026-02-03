@@ -3,6 +3,7 @@ package kz.aitu.university_managment.dbfunction.dbservice;
 import kz.aitu.university_managment.dbfunction.UniJpa;
 
 import kz.aitu.university_managment.entities.university.Uni;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -10,6 +11,7 @@ import java.util.Optional;
 
 @Service
 public class UniService {
+    @Autowired
     private UniJpa UJpa;
 
 
