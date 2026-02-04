@@ -25,8 +25,8 @@ public class coursesService {
     }
 
     public courses updateCourses(Long id){
-        Optional<courses> prof=cJpa.findById(id);
-        return cJpa.save(prof.get());
+        Optional<courses> crs=cJpa.findById(id);
+        return cJpa.save(crs.get());
     }
     public void deleteCourse(Long id) {
         if (!cJpa.existsById(id)) {

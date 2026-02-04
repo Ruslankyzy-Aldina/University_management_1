@@ -2,17 +2,16 @@ package kz.aitu.university_managment.controlers;
 
 import kz.aitu.university_managment.dbfunction.dbservice.professorService;
 import kz.aitu.university_managment.dto.ProfessorCreateDto;
+import kz.aitu.university_managment.entities.course.courses;
 import kz.aitu.university_managment.entities.professor.professor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.json.JsonParseException;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 import tools.jackson.databind.ObjectMapper;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 @RestController
 public class ProfessorController {
@@ -59,7 +58,46 @@ public class ProfessorController {
                 m.getMessage();
             }
             return jsonMes;
-            }
+        }
+    @GetMapping("/find_professor_by_id/{id}")
+    public String findById(@PathVariable Long id){
+        String jsonMes=null;
+
+        Optional<professor> prfs=profSer.findProfessorById(id);
+        try{
+            jsonMes=oMapper.writeValueAsString(prfs.get());
+        } catch (JsonParseException m){
+            m.getMessage();
+        }
+        return jsonMes;
+    }
+    @PostMapping("/update_professor/{id}")
+    public String updateStudent(@PathVariable long id, @RequestParam String fullname){
+        String jsonMes=null;
+        Optional<professor> profs=  profSer.findProfessorById(id);
+        profs.get().setFullname(fullname);
+        profSer.saveNewProfessor(profs.get());
+        try {
+            jsonMes = oMapper.writeValueAsString(profs.get());
+        }catch(JsonParseException e){
+            System.out.println("Something goes wrong"+ e);
+        }
+        return jsonMes;
+    }
+    @PostMapping("/delete_professor/{id}")
+    public String deleteProfessor(@PathVariable Long id) {
+        String jsonMes = null;
+
+        Optional<professor> profrs = profSer.findProfessorById(id);
+
+        profSer.deleteProfessor(id);
+        try {
+            jsonMes = oMapper.writeValueAsString(profrs.get());
+        }catch(JsonParseException e){
+            System.out.println("Something goes wrong"+ e);
+        }
+        return jsonMes;
+    }
 
 
 
