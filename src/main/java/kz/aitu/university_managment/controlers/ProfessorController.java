@@ -72,7 +72,7 @@ public class ProfessorController {
         return jsonMes;
     }
     @PostMapping("/update_professor/{id}")
-    public String updateStudent(@PathVariable long id, @RequestParam String fullname){
+    public String updateProfessor(@PathVariable long id, @RequestParam String fullname){
         String jsonMes=null;
         Optional<professor> profs=  profSer.findProfessorById(id);
         profs.get().setFullname(fullname);
@@ -98,6 +98,7 @@ public class ProfessorController {
         }
         return jsonMes;
     }
+
 
 
 

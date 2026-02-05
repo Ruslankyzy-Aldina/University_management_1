@@ -5,17 +5,16 @@ import kz.aitu.university_managment.dbfunction.UniJpa;
 import kz.aitu.university_managment.dbfunction.dbservice.UniService;
 import kz.aitu.university_managment.dto.UniCreateDto;
 import kz.aitu.university_managment.entities.course.courses;
+import kz.aitu.university_managment.entities.professor.professor;
 import kz.aitu.university_managment.entities.university.Uni;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.json.JsonParseException;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 import tools.jackson.databind.ObjectMapper;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 @RestController
 public class UniController {
@@ -59,4 +58,44 @@ public class UniController {
         }
         return jsonMes;
     }
+    @GetMapping("/find_university_by_id/{id}")
+    public String findById(@PathVariable Long id){
+        String jsonMes=null;
+
+        Optional<Uni> unis=uniSer.findUniById(id);
+        try{
+            jsonMes=oMapper.writeValueAsString(unis.get());
+        } catch (JsonParseException m){
+            m.getMessage();
+        }
+        return jsonMes;
+    }
+    @PostMapping("/update_university/{id}")
+    public String updateUnk(@PathVariable long id, @RequestParam String name){
+        String jsonMes=null;
+        Optional<Uni> unis =  uniSer.findUniById(id);
+        unis.get().setName(name);
+        uniSer.saveNewUni(unis.get());
+        try {
+            jsonMes = oMapper.writeValueAsString(unis.get());
+        }catch(JsonParseException e){
+            System.out.println("Something goes wrong"+ e);
+        }
+        return jsonMes;
+    }
+    @PostMapping("/delete_professor/{id}")
+    public String deleteProfessor(@PathVariable Long id) {
+        String jsonMes = null;
+
+        Optional<Uni> unis = uniSer.findUniById(id);
+
+        uniSer.deleteUniversity(id);
+        try {
+            jsonMes = oMapper.writeValueAsString(unis.get());
+        }catch(JsonParseException e){
+            System.out.println("Something goes wrong"+ e);
+        }
+        return jsonMes;
+    }
+
 }

@@ -72,7 +72,7 @@ public class CoursesController {
         return jsonMes;
     }
     @PostMapping("/update_courses/{id}")
-    public String updateStudent(@PathVariable long id, @RequestParam String subject){
+    public String updateCourses(@PathVariable long id, @RequestParam String subject){
         String jsonMes=null;
         Optional<courses> crs=  cJpa.findById(id);
         crs.get().setSubject(subject);
