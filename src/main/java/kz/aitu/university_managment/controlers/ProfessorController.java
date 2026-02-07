@@ -4,6 +4,7 @@ import kz.aitu.university_managment.dbfunction.dbservice.professorService;
 import kz.aitu.university_managment.dto.ProfessorCreateDto;
 import kz.aitu.university_managment.entities.course.courses;
 import kz.aitu.university_managment.entities.professor.professor;
+import org.postgresql.util.PSQLException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.json.JsonParseException;
 import org.springframework.web.bind.annotation.*;
@@ -21,16 +22,19 @@ public class ProfessorController {
     professorService profSer;
 
 
-    @GetMapping("/professor")
-    public String getProfessor(){
+    @GetMapping("/newprofessor")
+    public String addProfessor(@RequestBody professor pr){
         String jsonMes=null;
-        professor p=new professor(1,"Zhanar Zhumagilova", 10);
-
+       // professor p=pr//new professor(1,"Zhanar Zhumagilova", 10);
+        profSer.saveNewProfessor(pr);
         try{
-            jsonMes=oMapper.writeValueAsString(p);
+
+            jsonMes=oMapper.writeValueAsString(pr);
         }catch (JsonParseException e){
             e.getMessage();
         }
+
+
         return jsonMes;
     }
     @PostMapping("/professor")
@@ -38,6 +42,7 @@ public class ProfessorController {
             String jsonMes=null;
 
             try{
+               // profSer.saveNewProfessor();
                 jsonMes=oMapper.writeValueAsString(prof);
             }catch (JsonParseException m){
                 m.getMessage();

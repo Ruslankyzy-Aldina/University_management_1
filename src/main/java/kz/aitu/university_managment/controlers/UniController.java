@@ -83,8 +83,8 @@ public class UniController {
         }
         return jsonMes;
     }
-    @PostMapping("/delete_professor/{id}")
-    public String deleteProfessor(@PathVariable Long id) {
+    @PostMapping("/delete_university/{id}")
+    public String deleteUniversity(@PathVariable Long id) {
         String jsonMes = null;
 
         Optional<Uni> unis = uniSer.findUniById(id);
